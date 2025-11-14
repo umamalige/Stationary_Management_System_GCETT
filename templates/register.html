@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<p style="color:red; text-align:center;">DEBUG: Correct register.html loaded ✅</p>
+
+<div class="container d-flex justify-content-center align-items-center mt-5">
+    <div class="card p-4 shadow-lg rounded w-100" style="max-width: 500px;">
+        <h3 class="mb-4 text-center text-primary">User Registration</h3>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Role</label>
+                <select class="form-select" name="role" required>
+                    <option value="" disabled selected>Select role</option>
+                    <option value="admin">Admin</option>
+                    <option value="department">Department</option>
+                    <option value="storekeeper">Storekeeper</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Department</label>
+                <select class="form-select" name="department" required>
+                    <option value="" disabled selected>Select department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="AIML">AIML</option>
+                    <option value="DS">DS</option>
+                    <option value="CS">CS</option>
+                    <option value="IOT">IOT</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Mech">Mech</option>
+                    <option value="Civil">Civil</option>
+                    <option value="Administration">Administration</option>
+                    <option value="Library">Library</option>
+                    <option value="Workshop">Workshop</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+
+            <p class="text-center mt-3 mb-0">
+                Already have an account? 
+                <a href="{{ url_for('login') }}" class="text-decoration-none">Login here</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

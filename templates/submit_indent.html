@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Submit Indent</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="item_name" class="form-label">Item Name</label>
+      <input type="text" class="form-control" name="item_name" required>
+    </div>
+    <div class="mb-3">
+      <label for="quantity" class="form-label">Quantity</label>
+      <input type="number" class="form-control" name="quantity" min="1" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Indent</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Approve Indents</h2>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Requested By</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for req in indents %}
+      <tr>
+        <td>{{ req.id }}</td>
+        <td>{{ req.department }}</td>
+        <td>{{ req.item }}</td>
+        <td>{{ req.quantity }}</td>
+        <td>{{ req.requested_by }}</td>
+        <td>{{ req.date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ req.status }}</td>
+        <td>
+          {% if req.status == 'Pending' %}
+          <a href="{{ url_for('update_indent', indent_id=req.id, action='Approved') }}" class="btn btn-success btn-sm">Approve</a>
+          <a href="{{ url_for('update_indent', indent_id=req.id, action='Rejected') }}" class="btn btn-danger btn-sm">Reject</a>
+          {% else %}
+          <span class="text-muted">{{ req.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

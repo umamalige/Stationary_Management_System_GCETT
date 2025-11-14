@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Welcome, Department User</h2>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Submit New Indent</h5>
+          <p class="card-text">Create a new stationary indent for approval.</p>
+          <!-- Fixed the broken URL here -->
+          <a href="{{ url_for('raise_indent') }}" class="btn btn-primary">Submit</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">View My Indents</h5>
+          <p class="card-text">See your submitted indents and their statuses.</p>
+          <a href="{{ url_for('view_my_indents') }}" class="btn btn-primary">View</a>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Request to Stores</h5>
+          <p class="card-text">Send a direct stationary request to the stores.</p>
+          <a href="{{ url_for('raise_indent') }}" class="btn btn-primary">Request</a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

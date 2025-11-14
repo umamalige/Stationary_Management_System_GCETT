@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>View Indents</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Date</th>
+        <th>Status</th>
+        {% if current_user.role == 'Admin' %}<th>Action</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for indent in indents %}
+      <tr>
+        <td>{{ indent.id }}</td>
+        <td>{{ indent.department }}</td>
+        <td>{{ indent.item_name }}</td>
+        <td>{{ indent.quantity }}</td>
+        <td>{{ indent.date }}</td>
+        <td>{{ indent.status }}</td>
+        {% if current_user.role == 'Admin' %}
+        <td>
+          {% if indent.status == 'Pending' %}
+          <a href="{{ url_for('approve_indent', indent_id=indent.id) }}" class="btn btn-success btn-sm">Approve</a>
+          {% else %} Approved {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

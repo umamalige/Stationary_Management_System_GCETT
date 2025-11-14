@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Approve Store Requests</h2>
+
+  {% if requests %}
+  <table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Item</th>
+        <th>Requested Qty</th>
+        <th>Approved Qty</th>
+        <th>Purpose</th>
+        <th>Requested By</th>
+        <th>Date</th>
+        <th>Status / Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for req in requests %}
+      <tr>
+        <td>{{ req._id }}</td>
+        <td>{{ req.department }}</td>
+        <td>{{ req.item_name }}</td>
+        <td>{{ req.quantity }}</td>
+        <td>{{ req.approved_quantity if req.approved_quantity else '-' }}</td>
+        <td>{{ req.purpose or '-' }}</td>
+        <td>{{ req.requested_by }}</td>
+        <td>
+          {% if req.date %}
+            {{ req.date.strftime('%Y-%m-%d') }}
+          {% else %}
+            N/A
+          {% endif %}
+        </td>
+        <td>
+          {% if req.status == 'Pending' %}
+            <form action="{{ url_for('update_indent_status', req_id=req._id) }}" method="POST" style="display:inline-block;">
+              <input type="number" name="approved_quantity" 
+                     min="1" max="{{ req.quantity }}" 
+                     placeholder="Qty" required 
+                     class="form-control form-control-sm mb-1" style="width:90px;">
+              <button type="submit" name="action" value="Approved" class="btn btn-success btn-sm">Approve</button>
+              <button type="submit" name="action" value="Rejected" class="btn btn-danger btn-sm">Reject</button>
+            </form>
+          {% else %}
+            {% if req.status == 'Approved' %}
+              <span class="badge bg-success">Approved</span>
+            {% elif req.status == 'Rejected' %}
+              <span class="badge bg-danger">Rejected</span>
+            {% else %}
+              <span class="badge bg-warning">{{ req.status }}</span>
+            {% endif %}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No pending requests to approve.</p>
+  {% endif %}
+</div>
+{% endblock %}

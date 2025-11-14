@@ -1,0 +1,17 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - Stationary Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to Stationary Management System</h1>
+    <p>Hello, {{ current_user.name }}!</p>
+
+    <ul>
+        <li><a href="{{ url_for('list_indents') }}">Request Item</a></li>
+        <li><a href="{{ url_for('list_indents') }}">View Usage</a></li>
+    </ul>
+</body>
+</html>

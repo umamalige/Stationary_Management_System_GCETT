@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+
+    {% if current_user.role == 'Admin' %}
+    <!-- Admin Dashboard -->
+    <div class="card shadow-lg p-4 rounded">
+        <h2 class="text-center mb-4 text-primary">Admin Dashboard</h2>
+        <p class="text-center">Overview of all departments and store requests.</p>
+        <canvas id="adminChart" height="120"></canvas>
+        <!-- Add chart JS for admin if needed -->
+    </div>
+    <div class="card mt-4 shadow">
+        <div class="card-header">Summary</div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Total Departments: {{ stats.total_departments }}</li>
+            <li class="list-group-item">Total Requests: {{ stats.total_requests }}</li>
+        </ul>
+    </div>
+
+    {% elif current_user.role == 'Store' %}
+    <!-- Store Dashboard -->
+    <div class="card shadow-lg p-4 rounded">
+        <h2 class="text-center mb-4 text-success">Store Dashboard</h2>
+        <p class="text-center">Requests from departments and approved indents.</p>
+        <canvas id="storeChart" height="120"></canvas>
+    </div>
+    <div class="card mt-4 shadow">
+        <div class="card-header">Stock Overview</div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Available Items: {{ store_data.available }}</li>
+            <li class="list-group-item">Pending Requests: {{ store_data.pending }}</li>
+        </ul>
+    </div>
+
+    {% else %}
+    <!-- Department/Student Dashboard -->
+    <div class="card shadow-lg p-4 rounded">
+        <h2 class="text-center mb-4 text-info">Usage Dashboard</h2>
+        <canvas id="usageChart" height="120"></canvas>
+
+        <script>
+        fetch('/api/usage-data').then(res => res.json()).then(data => {
+            new Chart(document.getElementById('usageChart'), {
+                type: 'line',
+                data: {
+                    labels: data.months,
+                    datasets: [{
+                        label: 'Usage',
+                        data: data.values,
+                        borderColor: '#17a2b8',
+                        backgroundColor: 'rgba(23, 162, 184, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                }
+            });
+        });
+        </script>
+    </div>
+
+    <div class="card shadow mt-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Monthly Usage Summary</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead class="table-info">
+                    <tr>
+                        <th>Month</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.month }}</td>
+                        <td>{{ log.usage }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Store Request History</h2>
+  <table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Item</th>
+        <th>Requested Qty</th>
+        <th>Approved Qty</th>
+        <th>Purpose</th>
+        <th>Requested By</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for req in requests %}
+      <tr>
+        <td>{{ req._id }}</td>
+        <td>{{ req.department }}</td>
+        <td>{{ req.item_name }}</td>
+        <td>{{ req.quantity }}</td>
+        <td>{{ req.approved_quantity if req.approved_quantity is not none else '-' }}</td>
+        <td>{{ req.purpose }}</td>
+        <td>{{ req.requested_by }}</td>
+        <td>
+          {% if req.date %}
+            {{ req.date.strftime('%Y-%m-%d') }}
+          {% else %}
+            N/A
+          {% endif %}
+        </td>
+        <td>
+          {% if req.status == 'Approved' %}
+            <span class="badge bg-success">Approved</span>
+          {% elif req.status == 'Rejected' %}
+            <span class="badge bg-danger">Rejected</span>
+          {% elif req.status == 'Pending' %}
+            <span class="badge bg-warning text-dark">Pending</span>
+          {% else %}
+            <span class="badge bg-secondary">{{ req.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">All Indents</h2>
+
+    <!-- Filter and Search -->
+    <form method="get" action="{{ url_for('list_indents') }}" class="row mb-3 g-3 align-items-center">
+        <div class="col-md-3">
+            <label for="status" class="form-label">Filter by Status:</label>
+            <select name="status" id="status" class="form-select" onchange="this.form.submit()">
+                <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All</option>
+                <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="approved" {% if selected_status == 'approved' %}selected{% endif %}>Approved</option>
+                <option value="rejected" {% if selected_status == 'rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label for="search" class="form-label">Search Item or Requested By:</label>
+            <input type="text" name="search" id="search" class="form-control" value="{{ search_query }}">
+        </div>
+        <div class="col-md-3 mt-4">
+            <button type="submit" class="btn btn-primary mt-1">Search</button>
+            <a href="{{ url_for('export_excel') }}" class="btn btn-success mt-1">Download Excel</a>
+        </div>
+    </form>
+
+    <!-- Indents Table -->
+    <table class="table table-bordered table-hover">
+        <thead class="table-primary">
+            <tr>
+                <th>Department</th>
+                <th>Item</th>
+                <th>Purpose</th>
+                <th>Requested Qty</th>
+                <th>Approved Qty</th>
+                <th>Requested By</th>
+                <th>Date</th>
+                <th>Status</th>
+                {% if current_user.role == 'admin' %}
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in indents %}
+            <tr>
+                <td>{{ i.department }}</td>
+                <td>{{ i.item_name }}</td>
+                <td>{{ i.purpose or '-' }}</td>
+                <td>{{ i.quantity }}</td>
+                <td>
+                    {% if i.approved_quantity %}
+                        {{ i.approved_quantity }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ i.requested_by }}</td>
+                <td>{{ i.formatted_date }}</td>
+                <td>
+                    {% if i.status == 'approved' %}
+                        <span class="badge bg-success">{{ i.status }}</span>
+                    {% elif i.status == 'pending' %}
+                        <span class="badge bg-warning text-dark">{{ i.status }}</span>
+                    {% elif i.status == 'rejected' %}
+                        <span class="badge bg-danger">{{ i.status }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ i.status }}</span>
+                    {% endif %}
+                </td>
+                {% if current_user.role == 'admin' %}
+                <td>
+                    {% if i.status == 'pending' %}
+                    <form method="POST" action="{{ url_for('update_indent_status') }}" class="d-flex align-items-center">
+                        <input type="hidden" name="indent_id" value="{{ i._id }}">
+                        
+                        <!-- Admin can enter approved quantity -->
+                        <input type="number" name="approved_quantity"
+                               class="form-control form-control-sm me-2"
+                               value="{{ i.quantity }}" min="1" max="{{ i.quantity }}" required>
+                        
+                        <button name="action" value="approve" class="btn btn-success btn-sm me-1">Approve</button>
+                        <button name="action" value="reject" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                    {% else %}
+                        <em>No Action</em>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="text-center">No indents found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
